@@ -1,7 +1,7 @@
-import fs from "fs"
+import fs from "fs/promises"
 
-const fd = fs.openSync("text.txt", "r+")
-fs.writeSync(fd,"fmemfemfefefe1212")
+// const fd = fs.openSync("text.txt", "r+")
+// fs.writeSync(fd,"fmemfemfefefe1212")
 
 // const readbuffer = Buffer.alloc(10)
 
@@ -14,4 +14,14 @@ fs.writeSync(fd,"fmemfemfefefe1212")
 //     console.log(err)
 //     console.log(bytesRead)
 //     console.log(buffdata)
+// })
+
+const filehandle = await fs.open("C:\\Users\\Admin\\Desktop\\adhar.jpg", "r")
+const writesteam=await fs.open("stewam.jpg","w")
+const fh = filehandle.createReadStream()
+const ws = writesteam.createWriteStream()
+fh.pipe(ws)
+
+// fh.on("data", (chunk) => {
+//     console.log(chunk.toString())
 // })
